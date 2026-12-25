@@ -1,0 +1,1 @@
+Run npm run dev for live edits. In another terminal run npm run typecheck to check src/app/course/26-state-management/page.tsx and its imports. Stop dev before npm run build and npm run start to compare production behavior.

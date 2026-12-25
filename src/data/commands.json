@@ -1,0 +1,366 @@
+[
+  {
+    "cmd": "node -v",
+    "why": "Node runtime version",
+    "files": "Shell context, console or tool cache",
+    "fix": "If the executable is missing, reopen the terminal and verify Node and npm on PATH. Check the current directory and package-lock.json.",
+    "result": "Command output or an updated shell context"
+  },
+  {
+    "cmd": "npm -v",
+    "why": "npm CLI version",
+    "files": "Shell context, console or tool cache",
+    "fix": "If the executable is missing, reopen the terminal and verify Node and npm on PATH. Check the current directory and package-lock.json.",
+    "result": "Command output or an updated shell context"
+  },
+  {
+    "cmd": "npx create-next-app@latest learnora-nextjs-course",
+    "why": "scaffold a new Next app",
+    "files": "New application directory",
+    "fix": "If the executable is missing, reopen the terminal and verify Node and npm on PATH. Check the current directory and package-lock.json.",
+    "result": "Command output or an updated shell context"
+  },
+  {
+    "cmd": "cd learnora-nextjs-course",
+    "why": "enter the project directory",
+    "files": "Shell context, console or tool cache",
+    "fix": "If the executable is missing, reopen the terminal and verify Node and npm on PATH. Check the current directory and package-lock.json.",
+    "result": "Command output or an updated shell context"
+  },
+  {
+    "cmd": "npm install",
+    "why": "resolve and install project dependencies",
+    "files": "node_modules and dependency manifests",
+    "fix": "On ERESOLVE compare peer ranges with npm list. Align versions before retrying. Check registry connectivity.",
+    "result": "Package count and audit summary"
+  },
+  {
+    "cmd": "npm run dev",
+    "why": "start live editing",
+    "files": ".next, source files or test reports",
+    "fix": "If a script is missing, check the package directory. For port conflicts stop the other server. Build before start or test:e2e. Read the first failing file and line.",
+    "result": "Server URL or a verification summary"
+  },
+  {
+    "cmd": "npm install lucide-react",
+    "why": "Lucide SVG icons",
+    "files": "node_modules and dependency manifests",
+    "fix": "On ERESOLVE compare peer ranges with npm list. Align versions before retrying. Check registry connectivity.",
+    "result": "Package count and audit summary"
+  },
+  {
+    "cmd": "npm install mongoose",
+    "why": "MongoDB models",
+    "files": "node_modules and dependency manifests",
+    "fix": "On ERESOLVE compare peer ranges with npm list. Align versions before retrying. Check registry connectivity.",
+    "result": "Package count and audit summary"
+  },
+  {
+    "cmd": "npm install zod",
+    "why": "runtime input schemas",
+    "files": "node_modules and dependency manifests",
+    "fix": "On ERESOLVE compare peer ranges with npm list. Align versions before retrying. Check registry connectivity.",
+    "result": "Package count and audit summary"
+  },
+  {
+    "cmd": "npm install react-hook-form",
+    "why": "registered form fields",
+    "files": "node_modules and dependency manifests",
+    "fix": "On ERESOLVE compare peer ranges with npm list. Align versions before retrying. Check registry connectivity.",
+    "result": "Package count and audit summary"
+  },
+  {
+    "cmd": "npm install @hookform/resolvers",
+    "why": "Zod form adapter",
+    "files": "node_modules and dependency manifests",
+    "fix": "On ERESOLVE compare peer ranges with npm list. Align versions before retrying. Check registry connectivity.",
+    "result": "Package count and audit summary"
+  },
+  {
+    "cmd": "npm install bcryptjs",
+    "why": "password hashing",
+    "files": "node_modules and dependency manifests",
+    "fix": "On ERESOLVE compare peer ranges with npm list. Align versions before retrying. Check registry connectivity.",
+    "result": "Package count and audit summary"
+  },
+  {
+    "cmd": "npm install nodemailer",
+    "why": "SMTP mail transport",
+    "files": "node_modules and dependency manifests",
+    "fix": "On ERESOLVE compare peer ranges with npm list. Align versions before retrying. Check registry connectivity.",
+    "result": "Package count and audit summary"
+  },
+  {
+    "cmd": "npm install next-auth",
+    "why": "Auth.js alternative (optional, check peer support before installing)",
+    "files": "node_modules and dependency manifests",
+    "fix": "On ERESOLVE compare peer ranges with npm list. Align versions before retrying. Check registry connectivity.",
+    "result": "Package count and audit summary"
+  },
+  {
+    "cmd": "npm install axios",
+    "why": "client HTTP requests",
+    "files": "node_modules and dependency manifests",
+    "fix": "On ERESOLVE compare peer ranges with npm list. Align versions before retrying. Check registry connectivity.",
+    "result": "Package count and audit summary"
+  },
+  {
+    "cmd": "npm install @reduxjs/toolkit react-redux",
+    "why": "Redux store and bindings",
+    "files": "node_modules and dependency manifests",
+    "fix": "On ERESOLVE compare peer ranges with npm list. Align versions before retrying. Check registry connectivity.",
+    "result": "Package count and audit summary"
+  },
+  {
+    "cmd": "npm install zustand",
+    "why": "lightweight state store",
+    "files": "node_modules and dependency manifests",
+    "fix": "On ERESOLVE compare peer ranges with npm list. Align versions before retrying. Check registry connectivity.",
+    "result": "Package count and audit summary"
+  },
+  {
+    "cmd": "npm install react-markdown",
+    "why": "Markdown renderer",
+    "files": "node_modules and dependency manifests",
+    "fix": "On ERESOLVE compare peer ranges with npm list. Align versions before retrying. Check registry connectivity.",
+    "result": "Package count and audit summary"
+  },
+  {
+    "cmd": "npm install cloudinary",
+    "why": "image storage SDK",
+    "files": "node_modules and dependency manifests",
+    "fix": "On ERESOLVE compare peer ranges with npm list. Align versions before retrying. Check registry connectivity.",
+    "result": "Package count and audit summary"
+  },
+  {
+    "cmd": "npm install server-only",
+    "why": "server boundary guard",
+    "files": "node_modules and dependency manifests",
+    "fix": "On ERESOLVE compare peer ranges with npm list. Align versions before retrying. Check registry connectivity.",
+    "result": "Package count and audit summary"
+  },
+  {
+    "cmd": "npm install -D @types/nodemailer",
+    "why": "mail type declarations",
+    "files": "node_modules and dependency manifests",
+    "fix": "On ERESOLVE compare peer ranges with npm list. Align versions before retrying. Check registry connectivity.",
+    "result": "Package count and audit summary"
+  },
+  {
+    "cmd": "npm install -D vitest",
+    "why": "unit test runner",
+    "files": "node_modules and dependency manifests",
+    "fix": "On ERESOLVE compare peer ranges with npm list. Align versions before retrying. Check registry connectivity.",
+    "result": "Package count and audit summary"
+  },
+  {
+    "cmd": "npm install -D jsdom",
+    "why": "browser DOM simulation",
+    "files": "node_modules and dependency manifests",
+    "fix": "On ERESOLVE compare peer ranges with npm list. Align versions before retrying. Check registry connectivity.",
+    "result": "Package count and audit summary"
+  },
+  {
+    "cmd": "npm install -D @testing-library/react",
+    "why": "React rendering helpers",
+    "files": "node_modules and dependency manifests",
+    "fix": "On ERESOLVE compare peer ranges with npm list. Align versions before retrying. Check registry connectivity.",
+    "result": "Package count and audit summary"
+  },
+  {
+    "cmd": "npm install -D @testing-library/jest-dom",
+    "why": "DOM assertions",
+    "files": "node_modules and dependency manifests",
+    "fix": "On ERESOLVE compare peer ranges with npm list. Align versions before retrying. Check registry connectivity.",
+    "result": "Package count and audit summary"
+  },
+  {
+    "cmd": "npm install -D @testing-library/user-event",
+    "why": "realistic input events",
+    "files": "node_modules and dependency manifests",
+    "fix": "On ERESOLVE compare peer ranges with npm list. Align versions before retrying. Check registry connectivity.",
+    "result": "Package count and audit summary"
+  },
+  {
+    "cmd": "npm install -D @playwright/test",
+    "why": "browser automation",
+    "files": "node_modules and dependency manifests",
+    "fix": "On ERESOLVE compare peer ranges with npm list. Align versions before retrying. Check registry connectivity.",
+    "result": "Package count and audit summary"
+  },
+  {
+    "cmd": "npx playwright install",
+    "why": "download test browsers",
+    "files": "Shell context, console or tool cache",
+    "fix": "If the executable is missing, reopen the terminal and verify Node and npm on PATH. Check the current directory and package-lock.json.",
+    "result": "Command output or an updated shell context"
+  },
+  {
+    "cmd": "npm run build",
+    "why": "compile the application",
+    "files": ".next, source files or test reports",
+    "fix": "If a script is missing, check the package directory. For port conflicts stop the other server. Build before start or test:e2e. Read the first failing file and line.",
+    "result": "Server URL or a verification summary"
+  },
+  {
+    "cmd": "npm run start",
+    "why": "serve the production build",
+    "files": ".next, source files or test reports",
+    "fix": "If a script is missing, check the package directory. For port conflicts stop the other server. Build before start or test:e2e. Read the first failing file and line.",
+    "result": "Server URL or a verification summary"
+  },
+  {
+    "cmd": "npm run lint",
+    "why": "check code quality",
+    "files": ".next, source files or test reports",
+    "fix": "If a script is missing, check the package directory. For port conflicts stop the other server. Build before start or test:e2e. Read the first failing file and line.",
+    "result": "Server URL or a verification summary"
+  },
+  {
+    "cmd": "npm run test",
+    "why": "run isolated tests",
+    "files": ".next, source files or test reports",
+    "fix": "If a script is missing, check the package directory. For port conflicts stop the other server. Build before start or test:e2e. Read the first failing file and line.",
+    "result": "Server URL or a verification summary"
+  },
+  {
+    "cmd": "npm run typecheck",
+    "why": "generate route types and check TypeScript",
+    "files": ".next, source files or test reports",
+    "fix": "If a script is missing, check the package directory. For port conflicts stop the other server. Build before start or test:e2e. Read the first failing file and line.",
+    "result": "Server URL or a verification summary"
+  },
+  {
+    "cmd": "npm run test:e2e",
+    "why": "run browser scenarios",
+    "files": ".next, source files or test reports",
+    "fix": "If a script is missing, check the package directory. For port conflicts stop the other server. Build before start or test:e2e. Read the first failing file and line.",
+    "result": "Server URL or a verification summary"
+  },
+  {
+    "cmd": "npx tsc --noEmit",
+    "why": "check types without emitting JS",
+    "files": ".next, source files or test reports",
+    "fix": "If the executable is missing, reopen the terminal and verify Node and npm on PATH. Check the current directory and package-lock.json.",
+    "result": "Command output or an updated shell context"
+  },
+  {
+    "cmd": "npm list",
+    "why": "inspect dependencies",
+    "files": "Shell context, console or tool cache",
+    "fix": "If the executable is missing, reopen the terminal and verify Node and npm on PATH. Check the current directory and package-lock.json.",
+    "result": "Command output or an updated shell context"
+  },
+  {
+    "cmd": "npm outdated",
+    "why": "compare installed and available releases",
+    "files": "Shell context, console or tool cache",
+    "fix": "If the executable is missing, reopen the terminal and verify Node and npm on PATH. Check the current directory and package-lock.json.",
+    "result": "Command output or an updated shell context"
+  },
+  {
+    "cmd": "npm update",
+    "why": "update within allowed version ranges",
+    "files": "node_modules and dependency manifests",
+    "fix": "If the executable is missing, reopen the terminal and verify Node and npm on PATH. Check the current directory and package-lock.json.",
+    "result": "Command output or an updated shell context"
+  },
+  {
+    "cmd": "npm uninstall package-name",
+    "why": "remove a dependency",
+    "files": "node_modules and dependency manifests",
+    "fix": "If the executable is missing, reopen the terminal and verify Node and npm on PATH. Check the current directory and package-lock.json.",
+    "result": "Command output or an updated shell context"
+  },
+  {
+    "cmd": "npm ci",
+    "why": "reinstall exactly from lockfile",
+    "files": "node_modules (replaced)",
+    "fix": "If the executable is missing, reopen the terminal and verify Node and npm on PATH. Check the current directory and package-lock.json.",
+    "result": "Command output or an updated shell context"
+  },
+  {
+    "cmd": "git init",
+    "why": "initialize version control",
+    "files": ".git references, index or working tree",
+    "fix": "For rejected pushes, inspect git status, fetch and integrate upstream changes. Resolve conflicts before retrying. Check the origin URL and permissions.",
+    "result": "Repository status or updated reference"
+  },
+  {
+    "cmd": "git status",
+    "why": "review working changes",
+    "files": ".git references, index or working tree",
+    "fix": "For rejected pushes, inspect git status, fetch and integrate upstream changes. Resolve conflicts before retrying. Check the origin URL and permissions.",
+    "result": "Repository status or updated reference"
+  },
+  {
+    "cmd": "git add .",
+    "why": "stage all nonignored changes",
+    "files": ".git references, index or working tree",
+    "fix": "For rejected pushes, inspect git status, fetch and integrate upstream changes. Resolve conflicts before retrying. Check the origin URL and permissions.",
+    "result": "Repository status or updated reference"
+  },
+  {
+    "cmd": "git commit -m \"Initial commit\"",
+    "why": "save the staged snapshot",
+    "files": ".git references, index or working tree",
+    "fix": "For rejected pushes, inspect git status, fetch and integrate upstream changes. Resolve conflicts before retrying. Check the origin URL and permissions.",
+    "result": "Repository status or updated reference"
+  },
+  {
+    "cmd": "git branch -M main",
+    "why": "rename the branch to main",
+    "files": ".git references, index or working tree",
+    "fix": "For rejected pushes, inspect git status, fetch and integrate upstream changes. Resolve conflicts before retrying. Check the origin URL and permissions.",
+    "result": "Repository status or updated reference"
+  },
+  {
+    "cmd": "git remote add origin REPOSITORY_URL",
+    "why": "register the GitHub remote",
+    "files": ".git references, index or working tree",
+    "fix": "For rejected pushes, inspect git status, fetch and integrate upstream changes. Resolve conflicts before retrying. Check the origin URL and permissions.",
+    "result": "Repository status or updated reference"
+  },
+  {
+    "cmd": "git push -u origin main",
+    "why": "publish main and set upstream",
+    "files": ".git references, index or working tree",
+    "fix": "For rejected pushes, inspect git status, fetch and integrate upstream changes. Resolve conflicts before retrying. Check the origin URL and permissions.",
+    "result": "Repository status or updated reference"
+  },
+  {
+    "cmd": "git pull",
+    "why": "integrate remote commits",
+    "files": ".git references, index or working tree",
+    "fix": "For rejected pushes, inspect git status, fetch and integrate upstream changes. Resolve conflicts before retrying. Check the origin URL and permissions.",
+    "result": "Repository status or updated reference"
+  },
+  {
+    "cmd": "git branch",
+    "why": "list branches",
+    "files": ".git references, index or working tree",
+    "fix": "For rejected pushes, inspect git status, fetch and integrate upstream changes. Resolve conflicts before retrying. Check the origin URL and permissions.",
+    "result": "Repository status or updated reference"
+  },
+  {
+    "cmd": "git checkout -b feature-name",
+    "why": "start a feature branch",
+    "files": ".git references, index or working tree",
+    "fix": "For rejected pushes, inspect git status, fetch and integrate upstream changes. Resolve conflicts before retrying. Check the origin URL and permissions.",
+    "result": "Repository status or updated reference"
+  },
+  {
+    "cmd": "npx vercel",
+    "why": "create a preview deployment",
+    "files": ".vercel and remote project",
+    "fix": "Check CLI login, linked project and build logs. Confirm production secrets before promoting.",
+    "result": "Deployment URL"
+  },
+  {
+    "cmd": "npx vercel --prod",
+    "why": "publish a production release",
+    "files": ".vercel and remote project",
+    "fix": "Check CLI login, linked project and build logs. Confirm production secrets before promoting.",
+    "result": "Deployment URL"
+  }
+]

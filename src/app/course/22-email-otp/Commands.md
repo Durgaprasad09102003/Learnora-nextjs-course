@@ -1,0 +1,1 @@
+Run npm run dev for live edits. In another terminal run npm run typecheck to check src/app/course/22-email-otp/page.tsx and its imports. Stop dev before npm run build and npm run start to compare production behavior.

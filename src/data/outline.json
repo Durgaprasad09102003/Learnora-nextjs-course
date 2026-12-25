@@ -1,0 +1,1082 @@
+[
+  {
+    "slug": "01-introduction",
+    "title": "Introduction to Next.js",
+    "url": "/",
+    "terms": [
+      ["React library", "describes UI through components"],
+      ["Next.js framework", "adds routing, bundling and server execution"],
+      ["SPA", "changes views without replacing the whole document"],
+      ["SSR", "produces HTML on request"],
+      ["SSG", "prepares reusable HTML ahead of time"]
+    ],
+    "analogy": "A restaurant can print menus ahead or write specials on demand",
+    "lesson": "Pages Router uses pages/index and page data functions. App Router uses app/page and Server Components. A frontend calls services while full-stack code can implement both sides. Server features add hosting constraints.",
+    "examples": [
+      "<strong>Hello Next.js!</strong>",
+      "<p>{[\"React\",\"Next.js\"].join(\" + \")}</p>",
+      "<article>{[\"Frontend\",\"Backend\"].map(layer=><p key={layer}>{layer}</p>)}</article>"
+    ],
+    "module": "Foundations",
+    "practice": {
+      "name": "Greeting",
+      "input": "Ada",
+      "issue": "Use a Server Component for static greetings. Move only the interactive field into the client bundle. A raw event handler in a server file fails compilation.",
+      "source": "src/app/course/01-introduction/examples/Example01.tsx",
+      "expected": [
+        "A bold Hello Next.js!",
+        "React + Next.js",
+        "Two rows for Frontend and Backend",
+        "Hello Ada!",
+        "Default a blank name to Guest",
+        "Default a blank name to Guest",
+        "Convert the greeting to uppercase",
+        "Convert the greeting to uppercase"
+      ]
+    }
+  },
+  {
+    "slug": "02-environment-setup",
+    "title": "Environment setup",
+    "url": "/commands",
+    "terms": [
+      ["Node.js", "executes JavaScript outside the browser"],
+      ["npm", "installs dependencies and runs scripts"],
+      ["npx", "runs a package executable"],
+      ["@/ alias", "resolves imports from src in this project"],
+      [".env.local", "holds machine-specific configuration"]
+    ],
+    "analogy": "A workshop keeps tools separate from blueprints",
+    "lesson": "Install Node 22 LTS with npm and reopen the terminal. Check versions before scaffolding. Development recompiles edits while start serves the last production build. See README for the file tour.",
+    "examples": [
+      "<code>{process.version}</code>",
+      "<p>Mode {process.env.NODE_ENV}</p>",
+      "<p>Database {process.env.MONGODB_URI?\"configured\":\"demo\"}</p>"
+    ],
+    "module": "Foundations",
+    "practice": {
+      "name": "Import alias",
+      "input": "src/components/Navbar",
+      "issue": "The alias comes from tsconfig paths. A leading slash instead addresses the public web root and will bypass alias resolution.",
+      "source": "src/app/course/02-environment-setup/examples/Example02.tsx",
+      "expected": [
+        "The server’s Node version",
+        "The active build mode",
+        "Only a configuration status, never a URI",
+        "@/components/Navbar",
+        "Reverse an alias back to src",
+        "Reverse an alias back to src",
+        "Strip a trailing TSX extension",
+        "Strip a trailing TSX extension"
+      ]
+    }
+  },
+  {
+    "slug": "03-typescript",
+    "title": "TypeScript essentials",
+    "url": "/course/03-typescript",
+    "terms": [
+      ["interface", "describes an object contract"],
+      ["union", "permits one of several types"],
+      ["generic", "preserves type information across calls"],
+      ["inference", "derives a type from a value"],
+      ["optional field", "can be absent and may read as undefined"]
+    ],
+    "analogy": "A shipping label describes what a box should contain",
+    "lesson": "JavaScript runs after types are erased. TSX embeds markup in typed code. Parse API responses at runtime since static declarations cannot check incoming JSON.",
+    "examples": [
+      "<p>{(42 as number).toFixed(2)}</p>",
+      "<p>{([\"Ada\",\"Lin\"] as string[]).join(\", \")}</p>",
+      "<p>{((value:\"open\"|\"closed\"):boolean=>value===\"open\")(\"open\").toString()}</p>"
+    ],
+    "module": "Foundations",
+    "practice": {
+      "name": "Union guard",
+      "input": "open",
+      "issue": "A cast does not validate a response. Guard values before calling typed code. Optional properties still need a fallback.",
+      "source": "src/app/course/03-typescript/examples/Example04.tsx",
+      "expected": [
+        "42.00",
+        "Ada, Lin",
+        "true for the open state",
+        "A typed student field with a nickname fallback",
+        "Allow pending as a third status",
+        "Allow pending as a third status",
+        "Narrow a numeric string to an integer or return Invalid",
+        "Narrow a numeric string to an integer or return Invalid"
+      ]
+    }
+  },
+  {
+    "slug": "04-app-router",
+    "title": "App Router",
+    "url": "/about",
+    "terms": [
+      ["page.tsx", "exposes UI at a segment"],
+      ["layout.tsx", "wraps child routes"],
+      ["route.ts", "handles HTTP methods"],
+      ["route group", "organizes folders without adding URL segments"],
+      ["private folder", "opts an underscore subtree out of routing"]
+    ],
+    "analogy": "A directory maps room numbers to doors",
+    "lesson": "Nested folders add path segments. loading shows pending UI, error catches child failures, global-error replaces a failed root, not-found handles missing content, template remounts and default recovers unmatched slots.",
+    "examples": [
+      "<a href=\"/\">Home</a>",
+      "<a href=\"/contact\">Contact</a>",
+      "<nav>{[\"about\",\"services\",\"products\"].map(p=><a href={\"/\"+p} key={p}>{p} </a>)}</nav>"
+    ],
+    "module": "Foundations",
+    "practice": {
+      "name": "Route mapping",
+      "input": "app/(site)/about/page.tsx",
+      "issue": "A folder alone is not a public page. Keep a page and a route handler at separate paths so that each URL has one response owner.",
+      "source": "src/app/(website)/about/page.tsx",
+      "expected": [
+        "Home opens the landing page",
+        "Contact opens the message entry page",
+        "Three working navigation links",
+        "/about",
+        "Detect a private folder",
+        "Detect a private folder",
+        "Identify an HTTP handler by filename",
+        "Identify an HTTP handler by filename"
+      ]
+    }
+  },
+  {
+    "slug": "05-layouts-templates",
+    "title": "Layouts and templates",
+    "url": "/dashboard",
+    "terms": [
+      ["root layout", "provides html and body"],
+      ["nested layout", "wraps only a subtree"],
+      ["children", "receives nested content"],
+      ["template", "remounts on segment changes"],
+      ["shared layout", "keeps state across sibling navigation"]
+    ],
+    "analogy": "A picture frame stays while prints change",
+    "lesson": "Place persistent controls in dashboard/layout and resettable controls in template. Separate root layouts in route groups require a full page load across roots.",
+    "examples": [
+      "<header>Workspace</header>",
+      "<aside><a href=\"/dashboard\">Overview</a></aside>",
+      "<section>{[\"Header\",\"Content\",\"Footer\"].map(x=><div key={x}>{x}</div>)}</section>"
+    ],
+    "module": "Foundations",
+    "practice": {
+      "name": "Shared segment",
+      "input": "dashboard/settings",
+      "issue": "Type in both fields before using the Settings link. A full browser reload destroys both drafts, so use Link to observe persistence.",
+      "source": "src/app/dashboard/template.tsx",
+      "expected": [
+        "Workspace heading",
+        "Overview opens the dashboard",
+        "Header, Content and Footer in order",
+        "dashboard",
+        "Read the leaf segment",
+        "Read the leaf segment",
+        "Count nonempty route segments",
+        "Count nonempty route segments"
+      ]
+    }
+  },
+  {
+    "slug": "06-navigation",
+    "title": "Navigation",
+    "url": "/dashboard",
+    "terms": [
+      ["Link", "prefetches eligible destinations in production"],
+      ["router.push", "adds browser history"],
+      ["router.replace", "changes the current history entry"],
+      ["usePathname", "reads the active path"],
+      ["useSearchParams", "reads query values"]
+    ],
+    "analogy": "A bookmark records both chapter and filter",
+    "lesson": "Use next/link for destinations and useRouter after events. On the server redirect ends rendering and permanentRedirect signals a lasting move. Wrap query readers in Suspense for static pages.",
+    "examples": [
+      "<a href=\"?tab=one\">Select one</a>",
+      "<a href=\"?tab=two\">Select two</a>",
+      "<a href={\"/products?q=\"+encodeURIComponent(\"Field kit\")}>Search kits</a>"
+    ],
+    "module": "Foundations",
+    "practice": {
+      "name": "Query encoding",
+      "input": "field kit",
+      "issue": "Do not concatenate raw input into a query. Ampersands can become new parameters. Compare push and replace with the Back button.",
+      "source": "src/components/Navigate.tsx",
+      "expected": [
+        "The URL gains tab=one",
+        "The URL gains tab=two",
+        "Only Field kit matches",
+        "q=field+kit",
+        "Generate a page parameter",
+        "Generate a page parameter",
+        "Read q from a query string with an empty fallback",
+        "Read q from a query string with an empty fallback"
+      ]
+    }
+  },
+  {
+    "slug": "07-dynamic-routes",
+    "title": "Dynamic routes",
+    "url": "/products",
+    "terms": [
+      ["[id]", "matches a single segment"],
+      ["[...slug]", "requires one or more segments"],
+      ["[[...slug]]", "also accepts the base URL"],
+      ["generateStaticParams", "lists paths to build"],
+      ["notFound", "stops rendering a missing resource"]
+    ],
+    "analogy": "A template prints one label per product",
+    "lesson": "Await params in pages and generateMetadata. Validate identifiers before lookup. A catch-all provides an array while a single slug provides a string.",
+    "examples": [
+      "<a href=\"/products/1\">Product one</a>",
+      "<a href=\"/docs/a/b\">Two segments</a>",
+      "<a href=\"/products/missing\">Inspect 404</a>"
+    ],
+    "module": "Foundations",
+    "practice": {
+      "name": "Product lookup",
+      "input": "1",
+      "issue": "Use notFound for unknown products. Returning an empty object can produce a misleading successful response.",
+      "source": "src/app/products/[id]/page.tsx",
+      "expected": [
+        "The Field kit detail page",
+        "The segments a and b",
+        "A missing product page",
+        "Field kit",
+        "Check whether a product identifier is a single digit from 1 to 3",
+        "Check whether a product identifier is a single digit from 1 to 3",
+        "Encode a slug for a product URL",
+        "Encode a slug for a product URL"
+      ]
+    }
+  },
+  {
+    "slug": "08-advanced-routing",
+    "title": "Advanced routing",
+    "url": "/gallery",
+    "terms": [
+      ["@modal", "names a parallel slot"],
+      ["(.)photo", "intercepts a sibling segment"],
+      ["default.tsx", "provides a hard-load fallback"],
+      ["router.back", "returns to the previous history entry"],
+      ["route group", "keeps organization out of the URL"]
+    ],
+    "analogy": "A gallery overlays a magnifier on a wall",
+    "lesson": "Soft navigation can keep the gallery mounted. Reload the nested photo URL for its standalone page. Count URL segments rather than slot folders for interception.",
+    "examples": [
+      "<a href=\"/gallery\">Gallery</a>",
+      "<a href=\"/gallery/photo/1\">Full photo</a>",
+      "<a href=\"/gallery/photo/99\">Unknown photo</a>"
+    ],
+    "module": "Foundations",
+    "practice": {
+      "name": "Photo segments",
+      "input": "gallery/photo/2",
+      "issue": "Reloading the intercepted address renders the full page. Missing slot defaults can cause a 404 during direct navigation.",
+      "source": "src/app/gallery/@modal/(.)photo/[id]/page.tsx",
+      "expected": [
+        "Three mountain images",
+        "One standalone mountain image",
+        "The missing photo boundary",
+        "2",
+        "Construct a photo URL from a single id",
+        "Construct a photo URL from a single id",
+        "Recognize a named slot",
+        "Recognize a named slot"
+      ]
+    }
+  },
+  {
+    "slug": "09-server-components",
+    "title": "Server Components",
+    "url": "/products",
+    "terms": [
+      ["Server Component", "runs outside the browser"],
+      ["server-only", "blocks imports into client modules"],
+      ["serialized props", "cross the server to client boundary"],
+      ["composition", "passes rendered children through a client wrapper"],
+      ["async component", "can await a database query on the server"]
+    ],
+    "analogy": "A kitchen sends the dish without the equipment",
+    "lesson": "App Router components default to server execution. Keep heavy libraries there to reduce browser downloads. Move handlers and browser APIs into small client leaves.",
+    "examples": [
+      "<p>Node {process.version}</p>",
+      "<p>{(await Promise.resolve([\"Lens\",\"Bag\"])).join(\", \")}</p>",
+      "<ul>{(await Promise.all([\"A\",\"B\"].map(async id=>\"Item \"+id))).map(x=><li key={x}>{x}</li>)}</ul>"
+    ],
+    "module": "Components & rendering",
+    "practice": {
+      "name": "Public product DTO",
+      "input": "Lens,private-cost",
+      "issue": "Explicitly select public fields before serialization. This client exercise uses synthetic data. Real secrets must never cross the boundary.",
+      "source": "src/app/products/page.tsx",
+      "expected": [
+        "The Node runtime version",
+        "Lens, Bag",
+        "Item A and Item B",
+        "Only the name appears",
+        "Trim the public name",
+        "Trim the public name",
+        "Send only the number of rows",
+        "Send only the number of rows"
+      ]
+    }
+  },
+  {
+    "slug": "10-client-components",
+    "title": "Client Components",
+    "url": "/course/10-client-components",
+    "terms": [
+      ["use client", "marks a browser entry boundary"],
+      ["hydration", "attaches React behavior to initial HTML"],
+      ["useState", "retains local values between renders"],
+      ["event handler", "responds to a user interaction"],
+      ["effect", "synchronizes with an external system after commit"]
+    ],
+    "analogy": "A printed keypad gains wiring",
+    "lesson": "Client Components can be prerendered on the server during initial load. Keep initial values deterministic and read window after mounting. Pass serializable data across boundaries.",
+    "examples": [
+      "<button onClick={()=>setCount(count+1)}>Count {count}</button>",
+      "<input aria-label=\"Name\" value={value} onChange={e=>setValue(e.target.value)}/>",
+      "<div><input aria-label=\"Filter\" value={value} onChange={e=>setValue(e.target.value)}/>{[\"Hat\",\"Pen\"].filter(x=>x.toLowerCase().includes(value.toLowerCase())).join(\", \")}</div>"
+    ],
+    "module": "Components & rendering",
+    "practice": {
+      "name": "Live filter",
+      "input": "pe",
+      "issue": "The use client boundary allows events and useState. The updater receives the latest count, so queued changes compose correctly. Reset replaces state directly. Reading localStorage during initial render can break hydration.",
+      "source": "src/app/course/10-client-components/examples/Example01.tsx",
+      "expected": [
+        "Increase raises the count and Reset clears it",
+        "A controlled name field",
+        "Typing hat leaves only Hat",
+        "Pen, Pencil",
+        "Match only prefixes",
+        "Match only prefixes",
+        "Show an empty-state message when nothing matches",
+        "Show an empty-state message when nothing matches"
+      ]
+    }
+  },
+  {
+    "slug": "11-rendering-strategies",
+    "title": "Rendering strategies",
+    "url": "/render",
+    "terms": [
+      ["CSR", "builds a view in the browser"],
+      ["dynamic rendering", "waits for a request"],
+      ["static rendering", "reuses precomputed output"],
+      ["ISR", "regenerates stale static output"],
+      ["streaming", "sends ready sections first"]
+    ],
+    "analogy": "A newspaper has a printed edition and live ticker",
+    "lesson": "Pages getStaticProps and getServerSideProps do not run in app. Compare the timestamps in production. Cache Components can combine a prerendered shell and suspended request content when enabled.",
+    "examples": [
+      "<a href=\"/render\">Static</a>",
+      "<a href=\"/render/live\">Request time</a>",
+      "<a href=\"/render/isr\">Refresh after 60s</a>"
+    ],
+    "module": "Components & rendering",
+    "practice": {
+      "name": "Revalidation interval",
+      "input": "60",
+      "issue": "Check timestamps using a production build. The first request after expiry can still return stale content while regeneration runs.",
+      "source": "src/app/render/isr/page.tsx",
+      "expected": [
+        "A build timestamp",
+        "A new timestamp per request",
+        "A timestamp eligible for renewal after 60 seconds",
+        "60000 ms",
+        "Convert seconds to minutes",
+        "Convert seconds to minutes",
+        "Reject nonpositive intervals",
+        "Reject nonpositive intervals"
+      ]
+    }
+  },
+  {
+    "slug": "12-styling",
+    "title": "Styling with Tailwind",
+    "url": "/landing",
+    "terms": [
+      ["global CSS", "applies across routes"],
+      ["CSS Module", "scopes class names to imports"],
+      ["flex", "aligns a row or column"],
+      ["grid", "aligns cells across two axes"],
+      ["md prefix", "applies utilities at a minimum breakpoint"]
+    ],
+    "analogy": "Design tokens are shared paint swatches",
+    "lesson": "Use variables for theme colors and select complete class strings conditionally so Tailwind can discover them. Resize the landing page and toggle dark mode.",
+    "examples": [
+      "<p className=\"font-bold\">Bold</p>",
+      "<div className=\"flex gap-4\"><span>A</span><span>B</span></div>",
+      "<div className=\"grid md:grid-cols-2\"><span>Left</span><span>Right</span></div>"
+    ],
+    "module": "Components & rendering",
+    "practice": {
+      "name": "Responsive breakpoint",
+      "input": "800",
+      "issue": "Rem-based media queries depend on browser defaults. Here 768 assumes 16px per rem. Avoid constructing partial utility names dynamically.",
+      "source": "src/app/(website)/landing/page.tsx",
+      "expected": [
+        "Bold text",
+        "Two spaced items",
+        "Stacked labels below the breakpoint",
+        "Two columns",
+        "Move the breakpoint to 1024",
+        "Move the breakpoint to 1024",
+        "Add a third column at 1280",
+        "Add a third column at 1280"
+      ]
+    }
+  },
+  {
+    "slug": "13-images-fonts-assets",
+    "title": "Images and fonts",
+    "url": "/gallery",
+    "terms": [
+      ["next/image", "generates optimized image candidates"],
+      ["sizes", "describes rendered width"],
+      ["remotePatterns", "limits allowed remote sources"],
+      ["next/font", "self-hosts bundled fonts"],
+      ["public", "serves files from the URL root"]
+    ],
+    "analogy": "Reserve frames before hanging artwork",
+    "lesson": "Specify dimensions to avoid layout shifts. Images lazy load by default. Use next/font/local for local files or next/font/google at build time. SVG icons scale cleanly and app/icon.svg supplies a favicon.",
+    "examples": [
+      "<a href=\"/images/1.png\">Local asset</a>",
+      "<Image src=\"/images/2.png\" alt=\"Hills\" width={160} height={100}/>",
+      "<Image src=\"/images/3.png\" alt=\"Sunset\" sizes=\"50vw\" width={480} height={300}/>"
+    ],
+    "module": "Components & rendering",
+    "practice": {
+      "name": "Aspect ratio",
+      "input": "960",
+      "issue": "Width and height reserve the correct ratio. The sizes attribute tells the browser which width candidate is appropriate.",
+      "source": "src/app/gallery/page.tsx",
+      "expected": [
+        "A full-size local image",
+        "A small mountain view",
+        "A responsive sunset illustration",
+        "600 px",
+        "Calculate height for 16 to 9",
+        "Calculate height for 16 to 9",
+        "Compute a double-density candidate width",
+        "Compute a double-density candidate width"
+      ]
+    }
+  },
+  {
+    "slug": "14-data-fetching",
+    "title": "Fetching data",
+    "url": "/users",
+    "terms": [
+      ["await", "pauses an async function"],
+      ["Promise.all", "joins concurrent tasks"],
+      ["AbortController", "cancels supported requests"],
+      ["response.ok", "indicates HTTP success"],
+      ["Axios", "rejects unsuccessful statuses by default"]
+    ],
+    "analogy": "Send independent errands out together",
+    "lesson": "Server fetch keeps credentials private. Client requests need loading and cleanup. REST resources use URLs and verbs. Sequence dependent requests only and validate fallback data.",
+    "examples": [
+      "<p>{await Promise.resolve(\"Ready\")}</p>",
+      "<p>{(await Promise.all([1,2])).join(\" + \")}</p>",
+      "<p>{(await fetch(\"data:application/json,%5B1,2%5D\").then(r=>r.json())).length} rows</p>"
+    ],
+    "module": "Components & rendering",
+    "practice": {
+      "name": "HTTP success",
+      "input": "204",
+      "issue": "Fetch resolves for many HTTP errors. Inspect ok before parsing and avoid calling json on an empty 204 response.",
+      "source": "src/app/users/page.tsx",
+      "expected": [
+        "Ready after awaiting a promise",
+        "1 + 2",
+        "Two parsed rows",
+        "Success",
+        "Detect a missing resource",
+        "Detect a missing resource",
+        "Detect a retryable server response",
+        "Detect a retryable server response"
+      ]
+    }
+  },
+  {
+    "slug": "15-loading-error-suspense",
+    "title": "Suspense and recovery",
+    "url": "/states",
+    "terms": [
+      ["Suspense", "shows fallback while a descendant suspends"],
+      ["loading.tsx", "wraps a route segment in pending UI"],
+      ["error.tsx", "catches nested rendering failures"],
+      ["reset", "retries a failed boundary"],
+      ["notFound", "selects missing resource UI"]
+    ],
+    "analogy": "A departures board fills one flight at a time",
+    "lesson": "Skeletons reserve space during streaming. Empty results are successful responses. Throw unexpected failures and offer recovery. global-error needs its own html and body.",
+    "examples": [
+      "<a href=\"/states\">Load rows</a>",
+      "<a href=\"/states?mode=empty\">Empty</a>",
+      "<a href=\"/states?mode=error\">Trigger failure</a>"
+    ],
+    "module": "Components & rendering",
+    "practice": {
+      "name": "Empty state",
+      "input": "Ada,Lin",
+      "issue": "A rejected promise is a failure. An empty array is valid data. Keep failure recovery separate from the empty-state call to action.",
+      "source": "src/app/states/page.tsx",
+      "expected": [
+        "Rows after a loading panel",
+        "No students",
+        "A recoverable error boundary",
+        "Ada · Lin",
+        "Ignore whitespace-only rows",
+        "Ignore whitespace-only rows",
+        "Show a loading label for pending",
+        "Show a loading label for pending"
+      ]
+    }
+  },
+  {
+    "slug": "16-route-handlers",
+    "title": "REST APIs",
+    "url": "/projects/students",
+    "terms": [
+      ["GET", "reads a resource"],
+      ["POST", "creates a record"],
+      ["PUT", "replaces the editable representation"],
+      ["PATCH", "updates selected fields"],
+      ["DELETE", "removes a resource"]
+    ],
+    "analogy": "A registrar accepts standardized forms",
+    "lesson": "Export verbs in route.ts. Request carries headers and JSON while NextRequest adds cookies and nextUrl. Return Response.json or NextResponse with 201 for creation and 400 for invalid data. See Postman guide.",
+    "examples": [
+      "<a href=\"/api/students\">Read JSON</a>",
+      "<a href=\"/api/students?q=Ada\">Query names</a>",
+      "<a href=\"/api/students/invalid\">Inspect errors</a>"
+    ],
+    "module": "Full-stack development",
+    "practice": {
+      "name": "HTTP verbs",
+      "input": "POST",
+      "issue": "A partial update should not overwrite omitted keys. Parse a narrow schema to prevent callers from setting owner fields.",
+      "source": "src/services/students.ts",
+      "expected": [
+        "An array of students",
+        "Only names matching Ada",
+        "A missing record response",
+        "Create",
+        "Map DELETE to removal",
+        "Map DELETE to removal",
+        "Recognize partial and full updates",
+        "Recognize partial and full updates"
+      ]
+    }
+  },
+  {
+    "slug": "17-server-actions",
+    "title": "Forms and Server Actions",
+    "url": "/register",
+    "terms": [
+      ["FormData", "reads submitted named controls"],
+      ["use server", "marks remote server functions"],
+      ["useActionState", "retains the last action result"],
+      ["useFormStatus", "reads parent submission state"],
+      ["useOptimistic", "temporarily predicts a mutation result"]
+    ],
+    "analogy": "A receipt confirms a submitted form",
+    "lesson": "Controlled fields mirror state. React Hook Form registers inputs and Zod parses values. Treat each action as publicly callable and check authorization before mutations. Revalidate related paths after writes.",
+    "examples": [
+      "<form><input name=\"q\" aria-label=\"Search\"/><button>Search</button></form>",
+      "<a href=\"/projects/contact\">Contact action</a>",
+      "<a href=\"/register\">Register</a>"
+    ],
+    "module": "Full-stack development",
+    "practice": {
+      "name": "Name validation",
+      "input": "Ada",
+      "issue": "HTML required improves feedback but a direct request bypasses it. Parse every submitted field on the server before storing anything.",
+      "source": "src/actions/account.ts",
+      "expected": [
+        "The query appears in the address bar",
+        "A contact form",
+        "A registration form",
+        "Accept",
+        "Reject more than 60 characters",
+        "Reject more than 60 characters",
+        "Normalize repeated whitespace",
+        "Normalize repeated whitespace"
+      ]
+    }
+  },
+  {
+    "slug": "18-mongodb",
+    "title": "MongoDB and Mongoose",
+    "url": "/projects/students",
+    "terms": [
+      ["document", "stores a record with nested fields"],
+      ["collection", "groups documents"],
+      ["schema", "defines casting and validation"],
+      ["ObjectId", "identifies a document"],
+      ["index", "speeds selected reads at a write cost"]
+    ],
+    "analogy": "A document collection resembles folders of forms",
+    "lesson": "SQL tables use rows and joins. MongoDB can embed or reference via ref and populate. Compile models once and reuse connection promises. Use Atlas or localhost as described in README.",
+    "examples": [
+      "<p>{process.env.DEMO_MODE===\"false\"?\"MongoDB\":\"Demo\"}</p>",
+      "<code>{JSON.stringify({name:\"Ada\",grade:8})}</code>",
+      "<a href=\"/projects/students\">Inspect saved records</a>"
+    ],
+    "module": "Full-stack development",
+    "practice": {
+      "name": "Document shape",
+      "input": "Ada",
+      "issue": "A valid identifier shape does not prove a document exists. The app uses a public UUID alongside MongoDB’s internal id.",
+      "source": "src/models/Student.ts",
+      "expected": [
+        "Demo or MongoDB according to configuration",
+        "A serialized Ada document",
+        "A persistent roster",
+        "A document with name and grade",
+        "Build a product document with a price in cents",
+        "Build a product document with a price in cents",
+        "Validate the hexadecimal shape of an ObjectId",
+        "Validate the hexadecimal shape of an ObjectId"
+      ]
+    }
+  },
+  {
+    "slug": "19-crud",
+    "title": "Student CRUD",
+    "url": "/projects/students",
+    "terms": [
+      ["create", "inserts validated input"],
+      ["read", "queries matching records"],
+      ["update", "edits an existing record"],
+      ["delete", "removes a selected row"],
+      ["pagination", "bounds the visible result set"]
+    ],
+    "analogy": "A class register changes one entry at a time",
+    "lesson": "Filter by owner first then search, sort and paginate. Confirm deletion before sending the ID. Distinguish stale selections from successful writes.",
+    "examples": [
+      "<a href=\"/projects/students\">Open roster</a>",
+      "<p>{[\"Lin\",\"Ada\"].sort().join(\", \")}</p>",
+      "<p>{[3,8,10].filter(x=>x>=8).slice(0,1)}</p>"
+    ],
+    "module": "Full-stack development",
+    "practice": {
+      "name": "Pagination",
+      "input": "2",
+      "issue": "Changing filters can shorten the list. Clamp the page index and use a stable sort before slicing.",
+      "source": "src/app/projects/students/page.tsx",
+      "expected": [
+        "The student editor",
+        "Ada, Lin",
+        "8 as the first passing grade",
+        "Kai, Ira",
+        "Sort names before display",
+        "Sort names before display",
+        "Display only the first three names",
+        "Display only the first three names"
+      ]
+    }
+  },
+  {
+    "slug": "20-authentication",
+    "title": "Authentication",
+    "url": "/login",
+    "terms": [
+      ["bcrypt", "hashes passwords with a salt"],
+      ["session", "associates requests with an identity"],
+      ["HttpOnly", "blocks script reads of a cookie"],
+      ["JWT", "carries verifiable claims"],
+      ["OAuth", "delegates access to a provider"]
+    ],
+    "analogy": "A desk issues temporary visitor passes",
+    "lesson": "Auth.js offers provider adapters. Here credentials are compared on the server. Google client ID identifies an app and the secret stays server-side. Match callback URLs exactly. Invalidate sessions on logout.",
+    "examples": [
+      "<a href=\"/register\">Create account</a>",
+      "<a href=\"/login\">Credentials</a>",
+      "<a href=\"/profile\">Check session</a>"
+    ],
+    "module": "Full-stack development",
+    "practice": {
+      "name": "Password byte count",
+      "input": "sample text",
+      "issue": "Use synthetic text only. Character count and UTF-8 byte count differ. Cookies hold an opaque token and the database holds its digest.",
+      "source": "src/lib/auth.ts",
+      "expected": [
+        "A new account form",
+        "Credential login",
+        "Profile or sign-in redirect",
+        "11 bytes",
+        "Flag a sample over the bcrypt byte limit",
+        "Flag a sample over the bcrypt byte limit",
+        "Check minimum sample length",
+        "Check minimum sample length"
+      ]
+    }
+  },
+  {
+    "slug": "21-authorization",
+    "title": "Authorization",
+    "url": "/admin",
+    "terms": [
+      ["401", "requires authentication"],
+      ["403", "denies an identified caller"],
+      ["RBAC", "grants permissions by role"],
+      ["ownership", "limits records to a principal"],
+      ["Proxy", "can redirect before rendering"]
+    ],
+    "analogy": "A staff pass opens only assigned doors",
+    "lesson": "Check sessions again in actions and APIs. A hidden menu is cosmetic. Next 16 uses proxy.ts for early routing. Read roles from trusted storage to respect revocation.",
+    "examples": [
+      "<a href=\"/profile\">User</a>",
+      "<a href=\"/admin\">Admin</a>",
+      "<a href=\"/api/admin\">Protected JSON</a>"
+    ],
+    "module": "Full-stack development",
+    "practice": {
+      "name": "Access decision",
+      "input": "user",
+      "issue": "This input demonstrates branching only. Obtain real identity from current on the server. Trusting a client role would allow privilege escalation.",
+      "source": "src/app/api/admin/route.ts",
+      "expected": [
+        "A personal dashboard or sign-in",
+        "Admin dashboard or denied access",
+        "401, 403 or a successful admin result",
+        "403",
+        "Show a sign-in prompt for missing identity",
+        "Show a sign-in prompt for missing identity",
+        "Allow only the exact admin role",
+        "Allow only the exact admin role"
+      ]
+    }
+  },
+  {
+    "slug": "22-email-otp",
+    "title": "Email verification",
+    "url": "/verify-email",
+    "terms": [
+      ["SMTP", "transports outgoing email"],
+      ["OTP", "confirms mailbox access once"],
+      ["expiry", "limits the validity window"],
+      ["resend", "replaces an earlier code"],
+      ["rate limit", "bounds attempts over time"]
+    ],
+    "analogy": "A temporary claim ticket expires",
+    "lesson": "Nodemailer delivers a template. Generate random values on the server and store only digests. Consume a reset token atomically and invalidate sessions. Return neutral messages to avoid account discovery.",
+    "examples": [
+      "<a href=\"/verify-email\">Verify</a>",
+      "<a href=\"/forgot-password\">Request reset</a>",
+      "<a href=\"/reset-password\">Redeem</a>"
+    ],
+    "module": "Full-stack development",
+    "practice": {
+      "name": "Expiry check",
+      "input": "601",
+      "issue": "The server compares a digest and expiry and consumes the matching record in one conditional update. Checking only the code shape proves nothing.",
+      "source": "src/actions/account.ts",
+      "expected": [
+        "The mailbox verification form",
+        "A recovery request form",
+        "A token redemption form",
+        "Expired",
+        "Show remaining seconds without negative values",
+        "Show remaining seconds without negative values",
+        "Check the eight-digit OTP shape",
+        "Check the eight-digit OTP shape"
+      ]
+    }
+  },
+  {
+    "slug": "23-file-upload",
+    "title": "File uploads",
+    "url": "/upload",
+    "terms": [
+      ["multipart", "separates fields and binary data"],
+      ["MIME", "declares a media type"],
+      ["object URL", "previews a browser blob"],
+      ["signed upload", "authorizes limited storage access"],
+      ["object storage", "persists files beyond server lifetimes"]
+    ],
+    "analogy": "A gallery checks each delivery before hanging it",
+    "lesson": "Inspect bytes and dimensions after enforcing size caps. XHR reports progress. Revoke old previews and authorize deletion. Keep Cloudinary signing keys on the server since serverless disks are temporary.",
+    "examples": [
+      "<input aria-label=\"Choose\" type=\"file\" accept=\"image/png\"/>",
+      "<p>{512*1024} bytes</p>",
+      "<a href=\"/upload\">Preview photo</a>"
+    ],
+    "module": "Full-stack development",
+    "practice": {
+      "name": "File budget",
+      "input": "524288",
+      "issue": "A filename or MIME label is a hint. Limit incoming bytes and decoded pixel count before creating a clean image.",
+      "source": "src/app/api/photo/route.ts",
+      "expected": [
+        "A native PNG chooser",
+        "524288 bytes",
+        "A local preview panel",
+        "Within limit",
+        "Compute KiB from bytes",
+        "Compute KiB from bytes",
+        "Accept only PNG and JPEG MIME labels",
+        "Accept only PNG and JPEG MIME labels"
+      ]
+    }
+  },
+  {
+    "slug": "24-caching-revalidation",
+    "title": "Caching and revalidation",
+    "url": "/cache",
+    "terms": [
+      ["memoization", "deduplicates matching reads in one render"],
+      ["force-cache", "opts fetch into reuse"],
+      ["no-store", "requests fresh data"],
+      ["revalidatePath", "invalidates a route"],
+      ["revalidateTag", "marks tagged data stale with a profile"]
+    ],
+    "analogy": "A price board needs updating after a sale",
+    "lesson": "HTTP Cache-Control governs browsers and shared caches. Router cache holds client segments while route cache stores rendered output. Specify fetch policy explicitly. With cacheComponents enabled use cache, cacheLife and cacheTag define scope, lifetime and labels. updateTag in actions expires immediately for read-your-writes.",
+    "examples": [
+      "<a href=\"/cache\">Compare clocks</a>",
+      "<a href=\"/render/isr\">Interval</a>",
+      "<a href=\"/render/live\">Fresh</a>"
+    ],
+    "module": "Advanced Next.js",
+    "practice": {
+      "name": "Cache age",
+      "input": "75",
+      "issue": "A stale entry can still be served during background regeneration. Never share a cached personalized result across users.",
+      "source": "src/app/cache/page.tsx",
+      "expected": [
+        "Two catalogue clocks",
+        "An interval-based timestamp",
+        "A request-time timestamp",
+        "Stale",
+        "Compute remaining lifetime",
+        "Compute remaining lifetime",
+        "Build an item-specific cache tag",
+        "Build an item-specific cache tag"
+      ]
+    }
+  },
+  {
+    "slug": "25-seo-metadata",
+    "title": "SEO and metadata",
+    "url": "/projects/blog",
+    "terms": [
+      ["title", "labels the browser tab"],
+      ["canonical", "identifies a preferred URL"],
+      ["Open Graph", "describes social previews"],
+      ["sitemap", "lists discoverable URLs"],
+      ["JSON-LD", "provides machine-readable relationships"]
+    ],
+    "analogy": "A catalogue card describes a book",
+    "lesson": "Static metadata suits fixed pages. Await slugs in generateMetadata per article. robots controls crawling without securing data. Use article landmarks, descriptive links and alt text.",
+    "examples": [
+      "<article><h3>A story</h3></article>",
+      "<a href=\"/sitemap.xml\">Sitemap</a>",
+      "<a href=\"/robots.txt\">Crawler rules</a>"
+    ],
+    "module": "Advanced Next.js",
+    "practice": {
+      "name": "Canonical path",
+      "input": "First Post",
+      "issue": "Canonical URLs should identify the article without temporary tracking parameters. Escape less-than signs in JSON-LD before embedding.",
+      "source": "src/app/projects/blog/[slug]/page.tsx",
+      "expected": [
+        "A semantic article heading",
+        "An XML list of course and article URLs",
+        "Crawler rules",
+        "/projects/blog/first-post",
+        "Append a brand to a title",
+        "Append a brand to a title",
+        "Build an absolute URL on a fixed origin",
+        "Build an absolute URL on a fixed origin"
+      ]
+    }
+  },
+  {
+    "slug": "26-state-management",
+    "title": "State management",
+    "url": "/cart",
+    "terms": [
+      ["useState", "holds component data"],
+      ["Context", "passes values down a subtree"],
+      ["useReducer", "computes state from actions"],
+      ["Redux Toolkit", "builds stores and slices"],
+      ["Zustand", "subscribes to lightweight stores"]
+    ],
+    "analogy": "Different notebooks serve different teams",
+    "lesson": "Use URLs for shareable filters and keep database truth on the server. Create stores inside providers for request isolation. Restore local storage after hydration.",
+    "examples": [
+      "<button onClick={()=>setCount(count+1)}>Basket {count}</button>",
+      "<a href=\"?filter=sale\">URL state</a>",
+      "<a href=\"/cart\">Compare stores</a>"
+    ],
+    "module": "Advanced Next.js",
+    "practice": {
+      "name": "Cart reducer",
+      "input": "add,add,remove",
+      "issue": "Creating a module-level mutable store risks leaking state between requests. Each provider owns its store instance.",
+      "source": "src/store/basket.ts",
+      "expected": [
+        "The basket grows on click",
+        "The URL records the sale filter",
+        "Two independent cart counts",
+        "1",
+        "Count add events only",
+        "Count add events only",
+        "List unique item ids",
+        "List unique item ids"
+      ]
+    }
+  },
+  {
+    "slug": "27-performance-security-testing",
+    "title": "Performance and testing",
+    "url": "/resources",
+    "terms": [
+      ["LCP", "measures main content load"],
+      ["CLS", "measures visual instability"],
+      ["INP", "measures interaction responsiveness"],
+      ["XSS", "injects executable markup"],
+      ["CSRF", "abuses ambient credentials"]
+    ],
+    "analogy": "An inspection checks both speed and locks",
+    "lesson": "Profile with DevTools and Lighthouse. Split large client imports with dynamic, optimize images and fonts and move work to server components. memo skips stable props, useMemo caches computations and useCallback retains callbacks. Validate scalar filters, escape text, verify origins, limit requests and set headers. Test pure logic with Vitest, DOM with RTL and async routes with Playwright.",
+    "examples": [
+      "<p>{\"<b>Safe text</b>\"}</p>",
+      "<p>{[\"a\",\"a\",\"b\"].filter((x,i,a)=>a.indexOf(x)===i).length}</p>",
+      "<a href=\"/commands\">Test scripts</a>"
+    ],
+    "module": "Advanced Next.js",
+    "practice": {
+      "name": "Performance budget",
+      "input": "2800",
+      "issue": "Profile real user interactions and lab tests separately. One Lighthouse run cannot establish field performance.",
+      "source": "src/components/Quiz.tsx",
+      "expected": [
+        "Literal markup displayed safely",
+        "Two distinct entries",
+        "The searchable command handbook",
+        "Investigate",
+        "Convert milliseconds to seconds",
+        "Convert milliseconds to seconds",
+        "Check a local 150 KB bundle budget",
+        "Check a local 150 KB bundle budget"
+      ]
+    }
+  },
+  {
+    "slug": "28-mini-projects",
+    "title": "Mini projects",
+    "url": "/projects",
+    "terms": [
+      ["todo", "tracks completion"],
+      ["note", "retains free text"],
+      ["expense", "records a cost"],
+      ["short link", "maps a key to a destination"],
+      ["weather panel", "presents forecast data"]
+    ],
+    "analogy": "Small workshops isolate individual skills",
+    "lesson": "Choose the smallest persistence scope that survives your test. Try a reload, an invalid input and a keyboard-only flow. Compare local tools to authenticated records.",
+    "examples": [
+      "<a href=\"/projects/todo\">Tasks</a>",
+      "<a href=\"/projects/expenses\">Budget</a>",
+      "<a href=\"/projects/weather\">Forecast</a>"
+    ],
+    "module": "Real-world projects",
+    "practice": {
+      "name": "Expense total",
+      "input": "12,5",
+      "issue": "Use integer cents in financial applications. Floating-point rounding makes decimal totals unsuitable for a payment ledger.",
+      "source": "src/components/Notebook.tsx",
+      "expected": [
+        "A local task list",
+        "An expense ledger",
+        "A city selector",
+        "17.00",
+        "Compute the highest expense",
+        "Compute the highest expense",
+        "Count positive expenses",
+        "Count positive expenses"
+      ]
+    }
+  },
+  {
+    "slug": "29-capstone-project",
+    "title": "Commerce capstone",
+    "url": "/shop",
+    "terms": [
+      ["catalogue", "lists available goods"],
+      ["wishlist", "saves purchase intentions"],
+      ["cart", "collects quantities"],
+      ["checkout", "creates an order"],
+      ["order snapshot", "preserves historical pricing"]
+    ],
+    "analogy": "A cashier checks prices at the till",
+    "lesson": "Send identifiers and quantities. Resolve current prices on the server and store integer minor units. Protect administration and restrict order reads to owners. Checkout is simulated.",
+    "examples": [
+      "<a href=\"/shop\">Browse</a>",
+      "<a href=\"/profile\">Orders</a>",
+      "<a href=\"/admin\">Manage</a>"
+    ],
+    "module": "Real-world projects",
+    "practice": {
+      "name": "Cart subtotal",
+      "input": "3",
+      "issue": "The client estimate is informational. At checkout use server-side prices. Persist the total so a later price change cannot rewrite past orders.",
+      "source": "src/actions/shop.ts",
+      "expected": [
+        "The store catalogue",
+        "Order history after login",
+        "An admin access decision",
+        "4500 cents",
+        "Show a two-decimal dollar amount",
+        "Show a two-decimal dollar amount",
+        "Accept only integer quantities from 1 to 100",
+        "Accept only integer quantities from 1 to 100"
+      ]
+    }
+  },
+  {
+    "slug": "30-deployment",
+    "title": "GitHub and deployment",
+    "url": "/resources",
+    "terms": [
+      ["commit", "records a staged snapshot"],
+      ["branch", "points to a line of development"],
+      ["push", "publishes local commits"],
+      ["pull", "integrates upstream work"],
+      ["static export", "emits files for static hosts"]
+    ],
+    "analogy": "A release freezes a reviewed manuscript",
+    "lesson": "Resolve conflict markers and test before committing. Build with production variables. GitHub Pages cannot execute Node handlers, actions, authentication or ISR. See README for hosting and DNS checks.",
+    "examples": [
+      "<code>git status</code>",
+      "<p>Runtime {process.version}</p>",
+      "<a href=\"/commands\">Release checklist</a>"
+    ],
+    "module": "Real-world projects",
+    "practice": {
+      "name": "Release branch",
+      "input": "main",
+      "issue": "A branch label is only a convention. Inspect the target project, database and secrets before publishing a deployment.",
+      "source": "src/app/robots.ts",
+      "expected": [
+        "A Git status command",
+        "The active runtime",
+        "Release commands and troubleshooting",
+        "Production candidate",
+        "Recognize a feature branch",
+        "Recognize a feature branch",
+        "Normalize a branch label for a preview",
+        "Normalize a branch label for a preview"
+      ]
+    }
+  }
+]
